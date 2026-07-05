@@ -2649,18 +2649,38 @@ window.removePlan = function (id) {
   }
 };
 function clearAllFav() {
-  savedCalendarFavorites = [];
-  updateSavedCount();
-  displayFavorites();
-  localStorage.setItem(
-    "userCalendarFavoritesData",
-    JSON.stringify(savedCalendarFavorites),
-  );
-  document
-    .querySelectorAll(
-      ".holiday-action-btn.active, .event-action-btn.active, .weekend-action-btn.active",
-    )
-    .forEach((btn) => btn.classList.remove("active"));
+  Swal.fire({
+    title: "Clear All Plans?",
+    text: "This will permanently delete all your saved plans. This action cannot be undone!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, delete",
+    cancelButtonText: "Cancel",
+    confirmButtonColor: "#d33",
+    reverseButtons: true,
+  }).then((result) => {
+    if (result.isConfirmed) {
+      savedCalendarFavorites = [];
+      updateSavedCount();
+      displayFavorites();
+      localStorage.setItem(
+        "userCalendarFavoritesData",
+        JSON.stringify(savedCalendarFavorites),
+      );
+      document
+        .querySelectorAll(
+          ".holiday-action-btn.active, .event-action-btn.active, .weekend-action-btn.active",
+        )
+        .forEach((btn) => btn.classList.remove("active"));
+
+      Swal.fire({
+        title: "Deleted!",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    }
+  });
 }
 //* EVENTS ===> TO CLEAR ALL PLANS WHEN CLICKED
 clearAllPlans.addEventListener("click", clearAllFav);
